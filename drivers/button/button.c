@@ -4,7 +4,10 @@
 
 static struct {
     uint32_t pressed_time;
+    uint32_t last_pressed;
     bool state;
+    bool pending;
+    bool long_sent;
 } button_state[BUTTON_MAX];
 
 static const button_obj *button_table;
@@ -36,28 +39,55 @@ int button_init(const button_obj *buttons, size_t count)
     return 0;
 }
 
-bool button_pressed(uint8_t id)
+BUTTON_EVENT button_pressed(uint8_t id)
 {
     const button_obj *button = button_get(id);
     if (button == NULL) {
-        return false;
+        return BUTTON_NONE;
     }
 
     gpio obj = button->gpio.gpio;
     uint32_t now = hal_time_ms();
 
+    // long press check
+    if (button_state[id].state && !button_state[id].long_sent &&
+        (uint32_t) (now - button_state[id].pressed_time >= BUTTON_LONG_PRESS_MS)) {
+        button_state[id].long_sent = true;
+        button_state[id].pending = false;
+        return BUTTON_LONG_PRESS;
+    }
+
+    // double press check
+    if (button_state[id].pending && !button_state[id].state &&
+        (uint32_t) (now - button_state[id].pressed_time) >= BUTTON_DOUBLE_GAP_MS) {
+        button_state[id].pending = false;
+        return BUTTON_PRESS;
+    }
+
     // debounce check
     if ((uint32_t) (now - button_state[id].pressed_time) < BUTTON_DEBOUNCE_MS) {
-        return false;
+        return BUTTON_NONE;
     }
 
     bool pressed = (hal_gpio_read_input(&obj) == GPIO_PIN_RESET);
     if (pressed == button_state[id].state) {
-        return false;
+        return BUTTON_NONE;
     }
 
     button_state[id].pressed_time = now;
     button_state[id].state = pressed;
 
-    return pressed;
+    if (!pressed) {
+        if (button_state[id].long_sent) {
+            button_state[id].long_sent = false;
+        }
+        return BUTTON_NONE;
+    }
+
+    button_state[id].long_sent = false;
+    bool pressed_twice = (uint32_t) (now - button_state[id].last_pressed) < BUTTON_DOUBLE_GAP_MS;
+    button_state[id].last_pressed = now;
+    button_state[id].pending = !pressed_twice;
+
+    return pressed ? BUTTON_DOUBLE_PRESS : BUTTON_NONE;
 }
