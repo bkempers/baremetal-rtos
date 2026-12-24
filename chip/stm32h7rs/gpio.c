@@ -64,13 +64,10 @@ static uint32_t gpio_ll_output_type(uint32_t mode)
 
 void hal_gpio_init(const gpio_config_t *obj)
 {
-    /* speed/pull index the tables above, so bad values would read past them. */
     assert_param(obj->pin.port < GPIO_PORT_COUNT);
     assert_param(obj->speed < ARRAY_COUNT(gpio_ll_speed));
     assert_param(obj->pull < ARRAY_COUNT(gpio_ll_pull));
 
-    /* Writes to a gated port are silently dropped; LL_AHB4_GRP1_EnableClock
-     * reads the gate back itself, so the clock is up before MODER. */
     LL_AHB4_GRP1_EnableClock(gpio_ahb4_periph[obj->pin.port]);
 
     LL_GPIO_InitTypeDef init = {

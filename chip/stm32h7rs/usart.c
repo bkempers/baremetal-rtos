@@ -1,4 +1,5 @@
 #include "hal_usart.h"
+#include "hal_irq.h"
 #include "ringbuffer.h"
 
 #include "stm32_assert.h"
@@ -128,8 +129,8 @@ int usart_init(const usart_config *usart)
     }
     LL_USART_EnableIT_ERROR(hw->base);
 
-    NVIC_SetPriority(hw->irqn, USART_IRQ_PRIO);
-    NVIC_EnableIRQ(hw->irqn);
+    hal_irq_set_priority(hw->irqn, USART_IRQ_PRIO);
+    hal_irq_enable(hw->irqn);
 
     return 0;
 }

@@ -81,5 +81,18 @@ static void dispatch(gpio_pin pin)
     }
 }
 
+void EXTI0_IRQHandler(void) { dispatch(GPIO_PIN_0); }
+void EXTI1_IRQHandler(void) { dispatch(GPIO_PIN_1); }
+void EXTI2_IRQHandler(void) { dispatch(GPIO_PIN_2); }
+void EXTI3_IRQHandler(void) { dispatch(GPIO_PIN_3); }
+void EXTI4_IRQHandler(void) { dispatch(GPIO_PIN_4); }
+void EXTI5_IRQHandler(void) { dispatch(GPIO_PIN_5); }
+void EXTI6_IRQHandler(void) { dispatch(GPIO_PIN_6); }
+void EXTI7_IRQHandler(void) { dispatch(GPIO_PIN_7); }
+void EXTI8_IRQHandler(void) { dispatch(GPIO_PIN_8); }
+void EXTI9_IRQHandler(void) { dispatch(GPIO_PIN_9); }
+void EXTI10_IRQHandler(void) { dispatch(GPIO_PIN_10); }
+void EXTI11_IRQHandler(void) { dispatch(GPIO_PIN_11); }
+void EXTI12_IRQHandler(void) { dispatch(GPIO_PIN_12); }
 void EXTI13_IRQHandler(void) { dispatch(GPIO_PIN_13); }
 

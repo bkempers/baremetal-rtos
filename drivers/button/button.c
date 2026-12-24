@@ -2,13 +2,14 @@
 
 #define BUTTON_MAX 4u
 
-static struct {
+typedef struct {
     uint32_t pressed_time;
-    uint32_t last_pressed;
     bool state;
     bool pending;
     bool long_sent;
-} button_state[BUTTON_MAX];
+    volatile bool edge;
+} button_state_t;
+static button_state_t button_state[BUTTON_MAX];
 
 static const button_obj *button_table;
 static size_t button_count;
@@ -19,6 +20,14 @@ static const button_obj *button_get(uint8_t id)
         return NULL;
     }
     return &button_table[id];
+}
+
+static void button_isr(gpio_pin_t pin, void *ctx)
+{
+    (void)pin;
+
+    button_state_t *state = ctx;
+    state->edge = true;
 }
 
 int button_init(const button_obj *buttons, size_t count)
@@ -33,6 +42,19 @@ int button_init(const button_obj *buttons, size_t count)
     for (size_t i = 0; i < count; i++) {
         if (buttons[i].gpio.pin.port != GPIO_PORT_NONE) {
             hal_gpio_init(&buttons[i].gpio);
+
+            button_state[i].edge = true; /* read the pin one time at startup */
+
+            const gpio_pin_t *pin = &buttons->gpio.pin;
+            irq_gpio_config_t gpio_irq = {
+                .gpio = buttons[i].gpio.pin,
+                .trigger = IRQ_TRIGGER_BOTH,
+                .priority = IRQ_PRIO_LOW,
+                .callback = (irq_callback)(pin->pin, button_isr),
+                .ctx = &button_state[i]
+            };
+            hal_irq_gpio_attach(&gpio_irq);
+            hal_irq_enable(hal_irq_gpio_get(&buttons[i].gpio.pin));
         }
     }
 
@@ -59,7 +81,7 @@ BUTTON_EVENT button_pressed(uint8_t id)
 
     // double press check
     if (button_state[id].pending && !button_state[id].state &&
-        (uint32_t) (now - button_state[id].pressed_time) >= BUTTON_DOUBLE_GAP_MS) {
+        (uint32_t) (now - button_state[id].pressed_time >= BUTTON_DOUBLE_GAP_MS)) {
         button_state[id].pending = false;
         return BUTTON_PRESS;
     }
@@ -69,6 +91,11 @@ BUTTON_EVENT button_pressed(uint8_t id)
         return BUTTON_NONE;
     }
 
+    if (!button_state[id].state && !button_state[id].pending && !button_state[id].edge) {
+        return BUTTON_NONE; /* idle, and no new edge */
+    }
+
+    button_state[id].edge = false;      /* clear BEFORE the read */
     bool pressed = (hal_gpio_read_input(&obj) == GPIO_PIN_RESET);
     if (pressed == button_state[id].state) {
         return BUTTON_NONE;
@@ -85,9 +112,8 @@ BUTTON_EVENT button_pressed(uint8_t id)
     }
 
     button_state[id].long_sent = false;
-    bool pressed_twice = (uint32_t) (now - button_state[id].last_pressed) < BUTTON_DOUBLE_GAP_MS;
-    button_state[id].last_pressed = now;
+    bool pressed_twice = button_state[id].pending;
     button_state[id].pending = !pressed_twice;
 
-    return pressed ? BUTTON_DOUBLE_PRESS : BUTTON_NONE;
+    return pressed_twice ? BUTTON_DOUBLE_PRESS : BUTTON_NONE;
 }

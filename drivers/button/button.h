@@ -7,6 +7,7 @@
 
 #include "hal.h"
 #include "hal_gpio.h"
+#include "hal_irq.h"
 
 #define BUTTON_DEBOUNCE_MS 20u
 #define BUTTON_LONG_PRESS_MS 750u
