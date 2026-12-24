@@ -8,7 +8,7 @@
 
 static uint32_t clock_hclk_freq(void)
 {
-    LL_RCC_ClocksTypeDef clocks;
+    LL_RCC_ClocksTypeDef clocks = {0};
     LL_RCC_GetSystemClocksFreq(&clocks);
     return clocks.HCLK_Frequency;
 }
@@ -49,14 +49,14 @@ void clock_init(const struct clock_cfg *cfg)
  * prescaler — not SYSCLK itself. kernel.c feeds this to arch_systick_start. */
 uint32_t clock_get_sysclk(void)
 {
-    LL_RCC_ClocksTypeDef clocks;
+    LL_RCC_ClocksTypeDef clocks = {0};
     LL_RCC_GetSystemClocksFreq(&clocks);
-    return clocks.CPUCLK_Frequency;
+    return clocks.SYSCLK_Frequency;;
 }
 
 uint32_t clock_get_subsysclk(struct clock_subsys *clk)
 {
-    LL_RCC_ClocksTypeDef clocks;
+    LL_RCC_ClocksTypeDef clocks = {0};
 
     if (clk == NULL) {
         return 0;
@@ -66,7 +66,7 @@ uint32_t clock_get_subsysclk(struct clock_subsys *clk)
 
     switch (clk->source) {
     case RCC_CLKSOURCE_SYS:
-        return clocks.CPUCLK_Frequency;
+        return clocks.SYSCLK_Frequency;
     case RCC_CLKSOURCE_HCLK:
         return clocks.HCLK_Frequency;
     case RCC_CLKSOURCE_APB1:

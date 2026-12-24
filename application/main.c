@@ -15,24 +15,29 @@ KERNEL_STACK_DEFINE(led_stack, 128);
 KERNEL_STACK_DEFINE(console_stack, 256);
 // KERNEL_STACK_DEFINE(bme680_stack,  256);
 
+static void led_cycle(void)
+{
+    led_toggle(BOARD_LED_GREEN);
+    kernel_delay_ms(100);
+    led_toggle(BOARD_LED_YELLOW);
+    kernel_delay_ms(100);
+    led_toggle(BOARD_LED_RED);
+    kernel_delay_ms(100);
+}
+
 static void button_task(void)
 {
-    //TODO: make this interrupt driven
     while(1) {
-        if (button_pressed(BOARD_USER_BUTTON)) {
-            led_toggle(BOARD_LED_GREEN);
-            kernel_delay_ms(10);
-            led_toggle(BOARD_LED_YELLOW);
-            kernel_delay_ms(10);
-            led_toggle(BOARD_LED_RED);
-            kernel_delay_ms(10);
+        BUTTON_EVENT event = button_pressed(BOARD_USER_BUTTON);
+        if (event == BUTTON_LONG_PRESS) {
+            led_cycle(); // on
 
-            led_toggle(BOARD_LED_GREEN);
-            kernel_delay_ms(10);
-            led_toggle(BOARD_LED_YELLOW);
-            kernel_delay_ms(10);
-            led_toggle(BOARD_LED_RED);
-            kernel_delay_ms(10);
+            led_cycle(); // off
+        } else if (event == BUTTON_DOUBLE_PRESS) {
+            for (int i = 0; i < 10; i ++) {
+                led_toggle(BOARD_LED_RED);
+                kernel_delay_ms(50);
+            }
         }
 
         kernel_delay_ms(10);
@@ -42,12 +47,9 @@ static void button_task(void)
 static void led_task(void)
 {
     while (1) {
-        led_toggle(BOARD_LED_GREEN);
-        kernel_delay_ms(10);
-        led_toggle(BOARD_LED_YELLOW);
-        kernel_delay_ms(10);
-        led_toggle(BOARD_LED_RED);
-        kernel_delay_ms(10);
+        led_cycle();
+
+        kernel_delay_ms(100);
     }
 }
 

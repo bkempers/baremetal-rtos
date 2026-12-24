@@ -35,153 +35,153 @@ VECTOR_HANDLER(PendSV_Handler)
 VECTOR_HANDLER(SysTick_Handler)
 
 // STM32H7S3L8HX interrupt handlers
-VECTOR_HANDLER(PVD_AVD_IRHandler)
-VECTOR_HANDLER(DTS_IRHandler)
-VECTOR_HANDLER(IWDG_IRHandler)
-VECTOR_HANDLER(WWDG_IRHandler)
-VECTOR_HANDLER(RCC_IRHandler)
-VECTOR_HANDLER(FLASH_IRHandler)
-VECTOR_HANDLER(ECC_FPU_IRHandler)
-VECTOR_HANDLER(FPU_IRHandler)
-VECTOR_HANDLER(TAMP_IRHandler)
-VECTOR_HANDLER(EXTI0_IRHandler)
-VECTOR_HANDLER(EXTI1_IRHandler)
-VECTOR_HANDLER(EXTI2_IRHandler)
-VECTOR_HANDLER(EXTI3_IRHandler)
-VECTOR_HANDLER(EXTI4_IRHandler)
-VECTOR_HANDLER(EXTI5_IRHandler)
-VECTOR_HANDLER(EXTI6_IRHandler)
-VECTOR_HANDLER(EXTI7_IRHandler)
-VECTOR_HANDLER(EXTI8_IRHandler)
-VECTOR_HANDLER(EXTI9_IRHandler)
-VECTOR_HANDLER(EXTI10_IRHandler)
-VECTOR_HANDLER(EXTI11_IRHandler)
-VECTOR_HANDLER(EXTI12_IRHandler)
-VECTOR_HANDLER(EXTI13_IRHandler)
-VECTOR_HANDLER(EXTI14_IRHandler)
-VECTOR_HANDLER(EXTI15_IRHandler)
-VECTOR_HANDLER(RTC_IRHandler)
-VECTOR_HANDLER(SAES_IRHandler)
-VECTOR_HANDLER(CRYP_IRHandler)
-VECTOR_HANDLER(PKA_IRHandler)
-VECTOR_HANDLER(HASH_IRHandler)
-VECTOR_HANDLER(RNG_IRHandler)
-VECTOR_HANDLER(ADC1_2_IRHandler)
-VECTOR_HANDLER(GPDMA1_CH0_IRHandler)
-VECTOR_HANDLER(GPDMA1_CH1_IRHandler)
-VECTOR_HANDLER(GPDMA1_CH2_IRHandler)
-VECTOR_HANDLER(GPDMA1_CH3_IRHandler)
-VECTOR_HANDLER(GPDMA1_CH4_IRHandler)
-VECTOR_HANDLER(GPDMA1_CH5_IRHandler)
-VECTOR_HANDLER(GPDMA1_CH6_IRHandler)
-VECTOR_HANDLER(GPDMA1_CH7_IRHandler)
-VECTOR_HANDLER(TIM1_BRK_IRHandler)
-VECTOR_HANDLER(TIM1_UP_IRHandler)
-VECTOR_HANDLER(TIM1_TRG_COM_IRHandler)
-VECTOR_HANDLER(TIM1_CC_IRHandler)
-VECTOR_HANDLER(TIM2_IRHandler)
-VECTOR_HANDLER(TIM3_IRHandler)
-VECTOR_HANDLER(TIM4_IRHandler)
-VECTOR_HANDLER(TIM5_IRHandler)
-VECTOR_HANDLER(TIM6_IRHandler)
-VECTOR_HANDLER(TIM7_IRHandler)
-VECTOR_HANDLER(TIM9_IRHandler)
-VECTOR_HANDLER(SPI1_IRHandler)
-VECTOR_HANDLER(SPI2_IRHandler)
-VECTOR_HANDLER(SPI3_IRHandler)
-VECTOR_HANDLER(SPI4_IRHandler)
-VECTOR_HANDLER(SPI5_IRHandler)
-VECTOR_HANDLER(SPI6_IRHandler)
-VECTOR_HANDLER(HPDMA1_CH0_IRHandler)
-VECTOR_HANDLER(HPDMA1_CH1_IRHandler)
-VECTOR_HANDLER(HPDMA1_CH2_IRHandler)
-VECTOR_HANDLER(HPDMA1_CH3_IRHandler)
-VECTOR_HANDLER(HPDMA1_CH4_IRHandler)
-VECTOR_HANDLER(HPDMA1_CH5_IRHandler)
-VECTOR_HANDLER(HPDMA1_CH6_IRHandler)
-VECTOR_HANDLER(HPDMA1_CH7_IRHandler)
-VECTOR_HANDLER(SAI1_A_IRHandler)
-VECTOR_HANDLER(SAI1_B_IRHandler)
-VECTOR_HANDLER(SAI2_A_IRHandler)
-VECTOR_HANDLER(SAI2_B_IRHandler)
-VECTOR_HANDLER(I2C1_EV_IRHandler)
-VECTOR_HANDLER(I2C1_ER_IRHandler)
-VECTOR_HANDLER(I2C2_EV_IRHandler)
-VECTOR_HANDLER(I2C2_ER_IRHandler)
-VECTOR_HANDLER(I2C3_EV_IRHandler)
-VECTOR_HANDLER(I2C3_ER_IRHandler)
-VECTOR_HANDLER(USART1_IRHandler)
-VECTOR_HANDLER(USART2_IRHandler)
-VECTOR_HANDLER(USART3_IRHandler)
-VECTOR_HANDLER(UART4_IRHandler)
-VECTOR_HANDLER(UART5_IRHandler)
-VECTOR_HANDLER(UART7_IRHandler)
-VECTOR_HANDLER(UART8_IRHandler)
-VECTOR_HANDLER(I3C1_EV_IRHandler)
-VECTOR_HANDLER(I3C1_ER_IRHandler)
-VECTOR_HANDLER(OTG_HS_IRHandler)
-VECTOR_HANDLER(ETH_IRHandler)
-VECTOR_HANDLER(CORDIC_IRHandler)
-VECTOR_HANDLER(GFXTIM_IRHandler)
-VECTOR_HANDLER(DCMIPP_IRHandler)
-VECTOR_HANDLER(LTDC_IRHandler)
-VECTOR_HANDLER(LTDC_ER_IRHandler)
-VECTOR_HANDLER(DMA2D_IRHandler)
-VECTOR_HANDLER(JPEG_IRHandler)
-VECTOR_HANDLER(GFXMMU_IRHandler)
-VECTOR_HANDLER(I3C1_WKUP_IRHandler)
-VECTOR_HANDLER(MCE1_IRHandler)
-VECTOR_HANDLER(MCE2_IRHandler)
-VECTOR_HANDLER(MCE3_IRHandler)
-VECTOR_HANDLER(OSPI1_IRHandler)
-VECTOR_HANDLER(OSPI2_IRHandler)
-VECTOR_HANDLER(FMC_IRHandler)
-VECTOR_HANDLER(SDMMC1_IRHandler)
-VECTOR_HANDLER(SDMMC2_IRHandler)
-VECTOR_HANDLER(OTG_FS_IRHandler)
-VECTOR_HANDLER(TIM12_IRHandler)
-VECTOR_HANDLER(TIM13_IRHandler)
-VECTOR_HANDLER(TIM14_IRHandler)
-VECTOR_HANDLER(TIM15_IRHandler)
-VECTOR_HANDLER(TIM16_IRHandler)
-VECTOR_HANDLER(TIM17_IRHandler)
-VECTOR_HANDLER(LPTIM1_IRHandler)
-VECTOR_HANDLER(LPTIM2_IRHandler)
-VECTOR_HANDLER(LPTIM3_IRHandler)
-VECTOR_HANDLER(LPTIM4_IRHandler)
-VECTOR_HANDLER(LPTIM5_IRHandler)
-VECTOR_HANDLER(SPDIF_RX_IRHandler)
-VECTOR_HANDLER(MDIOS_IRHandler)
-VECTOR_HANDLER(ADF1_FLT0_IRHandler)
-VECTOR_HANDLER(CRS_IRHandler)
-VECTOR_HANDLER(UCPD1_IRHandler)
-VECTOR_HANDLER(CEC_IRHandler)
-VECTOR_HANDLER(PSSI_IRHandler)
-VECTOR_HANDLER(LPUART1_IRHandler)
-VECTOR_HANDLER(WAKEUP_PIN_IRHandler)
-VECTOR_HANDLER(GPDMA1_CH8_IRHandler)
-VECTOR_HANDLER(GPDMA1_CH9_IRHandler)
-VECTOR_HANDLER(GPDMA1_CH10_IRHandler)
-VECTOR_HANDLER(GPDMA1_CH11_IRHandler)
-VECTOR_HANDLER(GPDMA1_CH12_IRHandler)
-VECTOR_HANDLER(GPDMA1_CH13_IRHandler)
-VECTOR_HANDLER(GPDMA1_CH14_IRHandler)
-VECTOR_HANDLER(GPDMA1_CH15_IRHandler)
-VECTOR_HANDLER(HPDMA1_CH8_IRHandler)
-VECTOR_HANDLER(HPDMA1_CH9_IRHandler)
-VECTOR_HANDLER(HPDMA1_CH10_IRHandler)
-VECTOR_HANDLER(HPDMA1_CH11_IRHandler)
-VECTOR_HANDLER(HPDMA1_CH12_IRHandler)
-VECTOR_HANDLER(HPDMA1_CH13_IRHandler)
-VECTOR_HANDLER(HPDMA1_CH14_IRHandler)
-VECTOR_HANDLER(HPDMA1_CH15_IRHandler)
-VECTOR_HANDLER(GPU2D_IRHandler)
-VECTOR_HANDLER(GPU2D_ER_IRHandler)
-VECTOR_HANDLER(TCACHE_IRHandler)
-VECTOR_HANDLER(FDCAN1_IT0_IRHandler)
-VECTOR_HANDLER(FDCAN1_IT1_IRHandler)
-VECTOR_HANDLER(FDCAN2_IT0_IRHandler)
-VECTOR_HANDLER(FDCAN2_IT1_IRHandler)
+VECTOR_HANDLER(PVD_AVD_IRQHandler)
+VECTOR_HANDLER(DTS_IRQHandler)
+VECTOR_HANDLER(IWDG_IRQHandler)
+VECTOR_HANDLER(WWDG_IRQHandler)
+VECTOR_HANDLER(RCC_IRQHandler)
+VECTOR_HANDLER(FLASH_IRQHandler)
+VECTOR_HANDLER(ECC_FPU_IRQHandler)
+VECTOR_HANDLER(FPU_IRQHandler)
+VECTOR_HANDLER(TAMP_IRQHandler)
+VECTOR_HANDLER(EXTI0_IRQHandler)
+VECTOR_HANDLER(EXTI1_IRQHandler)
+VECTOR_HANDLER(EXTI2_IRQHandler)
+VECTOR_HANDLER(EXTI3_IRQHandler)
+VECTOR_HANDLER(EXTI4_IRQHandler)
+VECTOR_HANDLER(EXTI5_IRQHandler)
+VECTOR_HANDLER(EXTI6_IRQHandler)
+VECTOR_HANDLER(EXTI7_IRQHandler)
+VECTOR_HANDLER(EXTI8_IRQHandler)
+VECTOR_HANDLER(EXTI9_IRQHandler)
+VECTOR_HANDLER(EXTI10_IRQHandler)
+VECTOR_HANDLER(EXTI11_IRQHandler)
+VECTOR_HANDLER(EXTI12_IRQHandler)
+VECTOR_HANDLER(EXTI13_IRQHandler)
+VECTOR_HANDLER(EXTI14_IRQHandler)
+VECTOR_HANDLER(EXTI15_IRQHandler)
+VECTOR_HANDLER(RTC_IRQHandler)
+VECTOR_HANDLER(SAES_IRQHandler)
+VECTOR_HANDLER(CRYP_IRQHandler)
+VECTOR_HANDLER(PKA_IRQHandler)
+VECTOR_HANDLER(HASH_IRQHandler)
+VECTOR_HANDLER(RNG_IRQHandler)
+VECTOR_HANDLER(ADC1_2_IRQHandler)
+VECTOR_HANDLER(GPDMA1_CH0_IRQHandler)
+VECTOR_HANDLER(GPDMA1_CH1_IRQHandler)
+VECTOR_HANDLER(GPDMA1_CH2_IRQHandler)
+VECTOR_HANDLER(GPDMA1_CH3_IRQHandler)
+VECTOR_HANDLER(GPDMA1_CH4_IRQHandler)
+VECTOR_HANDLER(GPDMA1_CH5_IRQHandler)
+VECTOR_HANDLER(GPDMA1_CH6_IRQHandler)
+VECTOR_HANDLER(GPDMA1_CH7_IRQHandler)
+VECTOR_HANDLER(TIM1_BRK_IRQHandler)
+VECTOR_HANDLER(TIM1_UP_IRQHandler)
+VECTOR_HANDLER(TIM1_TRG_COM_IRQHandler)
+VECTOR_HANDLER(TIM1_CC_IRQHandler)
+VECTOR_HANDLER(TIM2_IRQHandler)
+VECTOR_HANDLER(TIM3_IRQHandler)
+VECTOR_HANDLER(TIM4_IRQHandler)
+VECTOR_HANDLER(TIM5_IRQHandler)
+VECTOR_HANDLER(TIM6_IRQHandler)
+VECTOR_HANDLER(TIM7_IRQHandler)
+VECTOR_HANDLER(TIM9_IRQHandler)
+VECTOR_HANDLER(SPI1_IRQHandler)
+VECTOR_HANDLER(SPI2_IRQHandler)
+VECTOR_HANDLER(SPI3_IRQHandler)
+VECTOR_HANDLER(SPI4_IRQHandler)
+VECTOR_HANDLER(SPI5_IRQHandler)
+VECTOR_HANDLER(SPI6_IRQHandler)
+VECTOR_HANDLER(HPDMA1_CH0_IRQHandler)
+VECTOR_HANDLER(HPDMA1_CH1_IRQHandler)
+VECTOR_HANDLER(HPDMA1_CH2_IRQHandler)
+VECTOR_HANDLER(HPDMA1_CH3_IRQHandler)
+VECTOR_HANDLER(HPDMA1_CH4_IRQHandler)
+VECTOR_HANDLER(HPDMA1_CH5_IRQHandler)
+VECTOR_HANDLER(HPDMA1_CH6_IRQHandler)
+VECTOR_HANDLER(HPDMA1_CH7_IRQHandler)
+VECTOR_HANDLER(SAI1_A_IRQHandler)
+VECTOR_HANDLER(SAI1_B_IRQHandler)
+VECTOR_HANDLER(SAI2_A_IRQHandler)
+VECTOR_HANDLER(SAI2_B_IRQHandler)
+VECTOR_HANDLER(I2C1_EV_IRQHandler)
+VECTOR_HANDLER(I2C1_ER_IRQHandler)
+VECTOR_HANDLER(I2C2_EV_IRQHandler)
+VECTOR_HANDLER(I2C2_ER_IRQHandler)
+VECTOR_HANDLER(I2C3_EV_IRQHandler)
+VECTOR_HANDLER(I2C3_ER_IRQHandler)
+VECTOR_HANDLER(USART1_IRQHandler)
+VECTOR_HANDLER(USART2_IRQHandler)
+VECTOR_HANDLER(USART3_IRQHandler)
+VECTOR_HANDLER(UART4_IRQHandler)
+VECTOR_HANDLER(UART5_IRQHandler)
+VECTOR_HANDLER(UART7_IRQHandler)
+VECTOR_HANDLER(UART8_IRQHandler)
+VECTOR_HANDLER(I3C1_EV_IRQHandler)
+VECTOR_HANDLER(I3C1_ER_IRQHandler)
+VECTOR_HANDLER(OTG_HS_IRQHandler)
+VECTOR_HANDLER(ETH_IRQHandler)
+VECTOR_HANDLER(CORDIC_IRQHandler)
+VECTOR_HANDLER(GFXTIM_IRQHandler)
+VECTOR_HANDLER(DCMIPP_IRQHandler)
+VECTOR_HANDLER(LTDC_IRQHandler)
+VECTOR_HANDLER(LTDC_ER_IRQHandler)
+VECTOR_HANDLER(DMA2D_IRQHandler)
+VECTOR_HANDLER(JPEG_IRQHandler)
+VECTOR_HANDLER(GFXMMU_IRQHandler)
+VECTOR_HANDLER(I3C1_WKUP_IRQHandler)
+VECTOR_HANDLER(MCE1_IRQHandler)
+VECTOR_HANDLER(MCE2_IRQHandler)
+VECTOR_HANDLER(MCE3_IRQHandler)
+VECTOR_HANDLER(OSPI1_IRQHandler)
+VECTOR_HANDLER(OSPI2_IRQHandler)
+VECTOR_HANDLER(FMC_IRQHandler)
+VECTOR_HANDLER(SDMMC1_IRQHandler)
+VECTOR_HANDLER(SDMMC2_IRQHandler)
+VECTOR_HANDLER(OTG_FS_IRQHandler)
+VECTOR_HANDLER(TIM12_IRQHandler)
+VECTOR_HANDLER(TIM13_IRQHandler)
+VECTOR_HANDLER(TIM14_IRQHandler)
+VECTOR_HANDLER(TIM15_IRQHandler)
+VECTOR_HANDLER(TIM16_IRQHandler)
+VECTOR_HANDLER(TIM17_IRQHandler)
+VECTOR_HANDLER(LPTIM1_IRQHandler)
+VECTOR_HANDLER(LPTIM2_IRQHandler)
+VECTOR_HANDLER(LPTIM3_IRQHandler)
+VECTOR_HANDLER(LPTIM4_IRQHandler)
+VECTOR_HANDLER(LPTIM5_IRQHandler)
+VECTOR_HANDLER(SPDIF_RX_IRQHandler)
+VECTOR_HANDLER(MDIOS_IRQHandler)
+VECTOR_HANDLER(ADF1_FLT0_IRQHandler)
+VECTOR_HANDLER(CRS_IRQHandler)
+VECTOR_HANDLER(UCPD1_IRQHandler)
+VECTOR_HANDLER(CEC_IRQHandler)
+VECTOR_HANDLER(PSSI_IRQHandler)
+VECTOR_HANDLER(LPUART1_IRQHandler)
+VECTOR_HANDLER(WAKEUP_PIN_IRQHandler)
+VECTOR_HANDLER(GPDMA1_CH8_IRQHandler)
+VECTOR_HANDLER(GPDMA1_CH9_IRQHandler)
+VECTOR_HANDLER(GPDMA1_CH10_IRQHandler)
+VECTOR_HANDLER(GPDMA1_CH11_IRQHandler)
+VECTOR_HANDLER(GPDMA1_CH12_IRQHandler)
+VECTOR_HANDLER(GPDMA1_CH13_IRQHandler)
+VECTOR_HANDLER(GPDMA1_CH14_IRQHandler)
+VECTOR_HANDLER(GPDMA1_CH15_IRQHandler)
+VECTOR_HANDLER(HPDMA1_CH8_IRQHandler)
+VECTOR_HANDLER(HPDMA1_CH9_IRQHandler)
+VECTOR_HANDLER(HPDMA1_CH10_IRQHandler)
+VECTOR_HANDLER(HPDMA1_CH11_IRQHandler)
+VECTOR_HANDLER(HPDMA1_CH12_IRQHandler)
+VECTOR_HANDLER(HPDMA1_CH13_IRQHandler)
+VECTOR_HANDLER(HPDMA1_CH14_IRQHandler)
+VECTOR_HANDLER(HPDMA1_CH15_IRQHandler)
+VECTOR_HANDLER(GPU2D_IRQHandler)
+VECTOR_HANDLER(GPU2D_ER_IRQHandler)
+VECTOR_HANDLER(TCACHE_IRQHandler)
+VECTOR_HANDLER(FDCAN1_IT0_IRQHandler)
+VECTOR_HANDLER(FDCAN1_IT1_IRQHandler)
+VECTOR_HANDLER(FDCAN2_IT0_IRQHandler)
+VECTOR_HANDLER(FDCAN2_IT1_IRQHandler)
 
 // clang-format off
 uint32_t g_pfnVectors[ISR_VECTOR_SIZE_WORDS] __attribute__((section(".isr_vector"))) = {
@@ -204,162 +204,162 @@ uint32_t g_pfnVectors[ISR_VECTOR_SIZE_WORDS] __attribute__((section(".isr_vector
     (uint32_t) &SysTick_Handler,
 
     // STM32H7S3L8HX interrupt handlers
-    (uint32_t) &PVD_AVD_IRHandler,
+    (uint32_t) &PVD_AVD_IRQHandler,
     0, 
-    (uint32_t) &DTS_IRHandler, 
-    (uint32_t) &IWDG_IRHandler, 
-    (uint32_t) &WWDG_IRHandler, 
-    (uint32_t) &RCC_IRHandler, 
+    (uint32_t) &DTS_IRQHandler, 
+    (uint32_t) &IWDG_IRQHandler, 
+    (uint32_t) &WWDG_IRQHandler, 
+    (uint32_t) &RCC_IRQHandler, 
     0,
     0, 
-    (uint32_t) &FLASH_IRHandler, 
-    (uint32_t) &ECC_FPU_IRHandler, 
-    (uint32_t) &FPU_IRHandler, 
+    (uint32_t) &FLASH_IRQHandler, 
+    (uint32_t) &ECC_FPU_IRQHandler, 
+    (uint32_t) &FPU_IRQHandler, 
     0, 
     0, 
-    (uint32_t) &TAMP_IRHandler, 
+    (uint32_t) &TAMP_IRQHandler, 
     0, 
     0,
-    (uint32_t) &EXTI0_IRHandler, 
-    (uint32_t) &EXTI1_IRHandler, 
-    (uint32_t) &EXTI2_IRHandler, 
-    (uint32_t) &EXTI3_IRHandler, 
-    (uint32_t) &EXTI4_IRHandler,
-    (uint32_t) &EXTI5_IRHandler, 
-    (uint32_t) &EXTI6_IRHandler, 
-    (uint32_t) &EXTI7_IRHandler, 
-    (uint32_t) &EXTI8_IRHandler, 
-    (uint32_t) &EXTI9_IRHandler,
-    (uint32_t) &EXTI10_IRHandler, 
-    (uint32_t) &EXTI11_IRHandler, 
-    (uint32_t) &EXTI12_IRHandler, 
-    (uint32_t) &EXTI13_IRHandler,
-    (uint32_t) &EXTI14_IRHandler, 
-    (uint32_t) &EXTI15_IRHandler, 
-    (uint32_t) &RTC_IRHandler, 
-    (uint32_t) &SAES_IRHandler, 
-    (uint32_t) &CRYP_IRHandler,
-    (uint32_t) &PKA_IRHandler, 
-    (uint32_t) &HASH_IRHandler, 
-    (uint32_t) &RNG_IRHandler,
-    (uint32_t) &ADC1_2_IRHandler, 
-    (uint32_t) &GPDMA1_CH0_IRHandler,
-    (uint32_t) &GPDMA1_CH1_IRHandler, 
-    (uint32_t) &GPDMA1_CH2_IRHandler, 
-    (uint32_t) &GPDMA1_CH3_IRHandler, 
-    (uint32_t) &GPDMA1_CH4_IRHandler,
-    (uint32_t) &GPDMA1_CH5_IRHandler, 
-    (uint32_t) &GPDMA1_CH6_IRHandler, 
-    (uint32_t) &GPDMA1_CH7_IRHandler, 
-    (uint32_t) &TIM1_BRK_IRHandler,
-    (uint32_t) &TIM1_UP_IRHandler, 
-    (uint32_t) &TIM1_TRG_COM_IRHandler, 
-    (uint32_t) &TIM1_CC_IRHandler, 
-    (uint32_t) &TIM2_IRHandler,
-    (uint32_t) &TIM3_IRHandler, 
-    (uint32_t) &TIM4_IRHandler, 
-    (uint32_t) &TIM5_IRHandler, 
-    (uint32_t) &TIM6_IRHandler, 
-    (uint32_t) &TIM7_IRHandler,
-    (uint32_t) &TIM9_IRHandler, 
-    (uint32_t) &SPI1_IRHandler, 
-    (uint32_t) &SPI2_IRHandler, 
-    (uint32_t) &SPI3_IRHandler, 
-    (uint32_t) &SPI4_IRHandler,
-    (uint32_t) &SPI5_IRHandler, 
-    (uint32_t) &SPI6_IRHandler, 
-    (uint32_t) &HPDMA1_CH0_IRHandler, 
-    (uint32_t) &HPDMA1_CH1_IRHandler,
-    (uint32_t) &HPDMA1_CH2_IRHandler, 
-    (uint32_t) &HPDMA1_CH3_IRHandler, 
-    (uint32_t) &HPDMA1_CH4_IRHandler, 
-    (uint32_t) &HPDMA1_CH5_IRHandler,
-    (uint32_t) &HPDMA1_CH6_IRHandler, 
-    (uint32_t) &HPDMA1_CH7_IRHandler, 
-    (uint32_t) &SAI1_A_IRHandler, 
-    (uint32_t) &SAI1_B_IRHandler,
-    (uint32_t) &SAI2_A_IRHandler, 
-    (uint32_t) &SAI2_B_IRHandler, 
-    (uint32_t) &I2C1_EV_IRHandler, 
-    (uint32_t) &I2C1_ER_IRHandler,
-    (uint32_t) &I2C2_EV_IRHandler, 
-    (uint32_t) &I2C2_ER_IRHandler, 
-    (uint32_t) &I2C3_EV_IRHandler, 
-    (uint32_t) &I2C3_ER_IRHandler,
-    (uint32_t) &USART1_IRHandler, 
-    (uint32_t) &USART2_IRHandler, 
-    (uint32_t) &USART3_IRHandler, 
-    (uint32_t) &UART4_IRHandler,
-    (uint32_t) &UART5_IRHandler, 
-    (uint32_t) &UART7_IRHandler, 
-    (uint32_t) &UART8_IRHandler, 
-    (uint32_t) &I3C1_EV_IRHandler,
-    (uint32_t) &I3C1_ER_IRHandler, 
-    (uint32_t) &OTG_HS_IRHandler, 
-    (uint32_t) &ETH_IRHandler, 
-    (uint32_t) &CORDIC_IRHandler,
-    (uint32_t) &GFXTIM_IRHandler, 
-    (uint32_t) &DCMIPP_IRHandler, 
-    (uint32_t) &LTDC_IRHandler, 
-    (uint32_t) &LTDC_ER_IRHandler,
-    (uint32_t) &DMA2D_IRHandler, 
-    (uint32_t) &JPEG_IRHandler, 
-    (uint32_t) &GFXMMU_IRHandler, 
-    (uint32_t) &I3C1_WKUP_IRHandler,
-    (uint32_t) &MCE1_IRHandler, 
-    (uint32_t) &MCE2_IRHandler, 
-    (uint32_t) &MCE3_IRHandler, 
-    (uint32_t) &OSPI1_IRHandler, 
-    (uint32_t) &OSPI2_IRHandler,
-    (uint32_t) &FMC_IRHandler, 
-    (uint32_t) &SDMMC1_IRHandler, 
-    (uint32_t) &SDMMC2_IRHandler, 
+    (uint32_t) &EXTI0_IRQHandler, 
+    (uint32_t) &EXTI1_IRQHandler, 
+    (uint32_t) &EXTI2_IRQHandler, 
+    (uint32_t) &EXTI3_IRQHandler, 
+    (uint32_t) &EXTI4_IRQHandler,
+    (uint32_t) &EXTI5_IRQHandler, 
+    (uint32_t) &EXTI6_IRQHandler, 
+    (uint32_t) &EXTI7_IRQHandler, 
+    (uint32_t) &EXTI8_IRQHandler, 
+    (uint32_t) &EXTI9_IRQHandler,
+    (uint32_t) &EXTI10_IRQHandler, 
+    (uint32_t) &EXTI11_IRQHandler, 
+    (uint32_t) &EXTI12_IRQHandler, 
+    (uint32_t) &EXTI13_IRQHandler,
+    (uint32_t) &EXTI14_IRQHandler, 
+    (uint32_t) &EXTI15_IRQHandler, 
+    (uint32_t) &RTC_IRQHandler, 
+    (uint32_t) &SAES_IRQHandler, 
+    (uint32_t) &CRYP_IRQHandler,
+    (uint32_t) &PKA_IRQHandler, 
+    (uint32_t) &HASH_IRQHandler, 
+    (uint32_t) &RNG_IRQHandler,
+    (uint32_t) &ADC1_2_IRQHandler, 
+    (uint32_t) &GPDMA1_CH0_IRQHandler,
+    (uint32_t) &GPDMA1_CH1_IRQHandler, 
+    (uint32_t) &GPDMA1_CH2_IRQHandler, 
+    (uint32_t) &GPDMA1_CH3_IRQHandler, 
+    (uint32_t) &GPDMA1_CH4_IRQHandler,
+    (uint32_t) &GPDMA1_CH5_IRQHandler, 
+    (uint32_t) &GPDMA1_CH6_IRQHandler, 
+    (uint32_t) &GPDMA1_CH7_IRQHandler, 
+    (uint32_t) &TIM1_BRK_IRQHandler,
+    (uint32_t) &TIM1_UP_IRQHandler, 
+    (uint32_t) &TIM1_TRG_COM_IRQHandler, 
+    (uint32_t) &TIM1_CC_IRQHandler, 
+    (uint32_t) &TIM2_IRQHandler,
+    (uint32_t) &TIM3_IRQHandler, 
+    (uint32_t) &TIM4_IRQHandler, 
+    (uint32_t) &TIM5_IRQHandler, 
+    (uint32_t) &TIM6_IRQHandler, 
+    (uint32_t) &TIM7_IRQHandler,
+    (uint32_t) &TIM9_IRQHandler, 
+    (uint32_t) &SPI1_IRQHandler, 
+    (uint32_t) &SPI2_IRQHandler, 
+    (uint32_t) &SPI3_IRQHandler, 
+    (uint32_t) &SPI4_IRQHandler,
+    (uint32_t) &SPI5_IRQHandler, 
+    (uint32_t) &SPI6_IRQHandler, 
+    (uint32_t) &HPDMA1_CH0_IRQHandler, 
+    (uint32_t) &HPDMA1_CH1_IRQHandler,
+    (uint32_t) &HPDMA1_CH2_IRQHandler, 
+    (uint32_t) &HPDMA1_CH3_IRQHandler, 
+    (uint32_t) &HPDMA1_CH4_IRQHandler, 
+    (uint32_t) &HPDMA1_CH5_IRQHandler,
+    (uint32_t) &HPDMA1_CH6_IRQHandler, 
+    (uint32_t) &HPDMA1_CH7_IRQHandler, 
+    (uint32_t) &SAI1_A_IRQHandler, 
+    (uint32_t) &SAI1_B_IRQHandler,
+    (uint32_t) &SAI2_A_IRQHandler, 
+    (uint32_t) &SAI2_B_IRQHandler, 
+    (uint32_t) &I2C1_EV_IRQHandler, 
+    (uint32_t) &I2C1_ER_IRQHandler,
+    (uint32_t) &I2C2_EV_IRQHandler, 
+    (uint32_t) &I2C2_ER_IRQHandler, 
+    (uint32_t) &I2C3_EV_IRQHandler, 
+    (uint32_t) &I2C3_ER_IRQHandler,
+    (uint32_t) &USART1_IRQHandler, 
+    (uint32_t) &USART2_IRQHandler, 
+    (uint32_t) &USART3_IRQHandler, 
+    (uint32_t) &UART4_IRQHandler,
+    (uint32_t) &UART5_IRQHandler, 
+    (uint32_t) &UART7_IRQHandler, 
+    (uint32_t) &UART8_IRQHandler, 
+    (uint32_t) &I3C1_EV_IRQHandler,
+    (uint32_t) &I3C1_ER_IRQHandler, 
+    (uint32_t) &OTG_HS_IRQHandler, 
+    (uint32_t) &ETH_IRQHandler, 
+    (uint32_t) &CORDIC_IRQHandler,
+    (uint32_t) &GFXTIM_IRQHandler, 
+    (uint32_t) &DCMIPP_IRQHandler, 
+    (uint32_t) &LTDC_IRQHandler, 
+    (uint32_t) &LTDC_ER_IRQHandler,
+    (uint32_t) &DMA2D_IRQHandler, 
+    (uint32_t) &JPEG_IRQHandler, 
+    (uint32_t) &GFXMMU_IRQHandler, 
+    (uint32_t) &I3C1_WKUP_IRQHandler,
+    (uint32_t) &MCE1_IRQHandler, 
+    (uint32_t) &MCE2_IRQHandler, 
+    (uint32_t) &MCE3_IRQHandler, 
+    (uint32_t) &OSPI1_IRQHandler, 
+    (uint32_t) &OSPI2_IRQHandler,
+    (uint32_t) &FMC_IRQHandler, 
+    (uint32_t) &SDMMC1_IRQHandler, 
+    (uint32_t) &SDMMC2_IRQHandler, 
     0, 
     0, 
-    (uint32_t) &OTG_FS_IRHandler,
-    (uint32_t) &TIM12_IRHandler, 
-    (uint32_t) &TIM13_IRHandler, 
-    (uint32_t) &TIM14_IRHandler, 
-    (uint32_t) &TIM15_IRHandler, 
-    (uint32_t) &TIM16_IRHandler,
-    (uint32_t) &TIM17_IRHandler, 
-    (uint32_t) &LPTIM1_IRHandler, 
-    (uint32_t) &LPTIM2_IRHandler, 
-    (uint32_t) &LPTIM3_IRHandler,
-    (uint32_t) &LPTIM4_IRHandler, 
-    (uint32_t) &LPTIM5_IRHandler, 
-    (uint32_t) &SPDIF_RX_IRHandler, 
-    (uint32_t) &MDIOS_IRHandler,
-    (uint32_t) &ADF1_FLT0_IRHandler, 
-    (uint32_t) &CRS_IRHandler, 
-    (uint32_t) &UCPD1_IRHandler, 
-    (uint32_t) &CEC_IRHandler, 
-    (uint32_t) &PSSI_IRHandler,
-    (uint32_t) &LPUART1_IRHandler,
-    (uint32_t) &WAKEUP_PIN_IRHandler,
-    (uint32_t) &GPDMA1_CH8_IRHandler, 
-    (uint32_t) &GPDMA1_CH9_IRHandler,
-    (uint32_t) &GPDMA1_CH10_IRHandler, 
-    (uint32_t) &GPDMA1_CH11_IRHandler, 
-    (uint32_t) &GPDMA1_CH12_IRHandler, 
-    (uint32_t) &GPDMA1_CH13_IRHandler,
-    (uint32_t) &GPDMA1_CH14_IRHandler, 
-    (uint32_t) &GPDMA1_CH15_IRHandler, 
-    (uint32_t) &HPDMA1_CH8_IRHandler, 
-    (uint32_t) &HPDMA1_CH9_IRHandler,
-    (uint32_t) &HPDMA1_CH10_IRHandler, 
-    (uint32_t) &HPDMA1_CH11_IRHandler, 
-    (uint32_t) &HPDMA1_CH12_IRHandler, 
-    (uint32_t) &HPDMA1_CH13_IRHandler,
-    (uint32_t) &HPDMA1_CH14_IRHandler, 
-    (uint32_t) &HPDMA1_CH15_IRHandler, 
-    (uint32_t) &GPU2D_IRHandler, 
-    (uint32_t) &GPU2D_ER_IRHandler,
-    (uint32_t) &TCACHE_IRHandler, 
-    (uint32_t) &FDCAN1_IT0_IRHandler, 
-    (uint32_t) &FDCAN1_IT1_IRHandler, 
-    (uint32_t) &FDCAN2_IT0_IRHandler,
-    (uint32_t) &FDCAN2_IT1_IRHandler};
+    (uint32_t) &OTG_FS_IRQHandler,
+    (uint32_t) &TIM12_IRQHandler, 
+    (uint32_t) &TIM13_IRQHandler, 
+    (uint32_t) &TIM14_IRQHandler, 
+    (uint32_t) &TIM15_IRQHandler, 
+    (uint32_t) &TIM16_IRQHandler,
+    (uint32_t) &TIM17_IRQHandler, 
+    (uint32_t) &LPTIM1_IRQHandler, 
+    (uint32_t) &LPTIM2_IRQHandler, 
+    (uint32_t) &LPTIM3_IRQHandler,
+    (uint32_t) &LPTIM4_IRQHandler, 
+    (uint32_t) &LPTIM5_IRQHandler, 
+    (uint32_t) &SPDIF_RX_IRQHandler, 
+    (uint32_t) &MDIOS_IRQHandler,
+    (uint32_t) &ADF1_FLT0_IRQHandler, 
+    (uint32_t) &CRS_IRQHandler, 
+    (uint32_t) &UCPD1_IRQHandler, 
+    (uint32_t) &CEC_IRQHandler, 
+    (uint32_t) &PSSI_IRQHandler,
+    (uint32_t) &LPUART1_IRQHandler,
+    (uint32_t) &WAKEUP_PIN_IRQHandler,
+    (uint32_t) &GPDMA1_CH8_IRQHandler, 
+    (uint32_t) &GPDMA1_CH9_IRQHandler,
+    (uint32_t) &GPDMA1_CH10_IRQHandler, 
+    (uint32_t) &GPDMA1_CH11_IRQHandler, 
+    (uint32_t) &GPDMA1_CH12_IRQHandler, 
+    (uint32_t) &GPDMA1_CH13_IRQHandler,
+    (uint32_t) &GPDMA1_CH14_IRQHandler, 
+    (uint32_t) &GPDMA1_CH15_IRQHandler, 
+    (uint32_t) &HPDMA1_CH8_IRQHandler, 
+    (uint32_t) &HPDMA1_CH9_IRQHandler,
+    (uint32_t) &HPDMA1_CH10_IRQHandler, 
+    (uint32_t) &HPDMA1_CH11_IRQHandler, 
+    (uint32_t) &HPDMA1_CH12_IRQHandler, 
+    (uint32_t) &HPDMA1_CH13_IRQHandler,
+    (uint32_t) &HPDMA1_CH14_IRQHandler, 
+    (uint32_t) &HPDMA1_CH15_IRQHandler, 
+    (uint32_t) &GPU2D_IRQHandler, 
+    (uint32_t) &GPU2D_ER_IRQHandler,
+    (uint32_t) &TCACHE_IRQHandler, 
+    (uint32_t) &FDCAN1_IT0_IRQHandler, 
+    (uint32_t) &FDCAN1_IT1_IRQHandler, 
+    (uint32_t) &FDCAN2_IT0_IRQHandler,
+    (uint32_t) &FDCAN2_IT1_IRQHandler};
 // clang-format on
 
 extern uint32_t _etext, _sdata, _edata, _sbss, _ebss, _sidata;

@@ -7,13 +7,14 @@
 
 #include "hal.h"
 #include "hal_gpio.h"
+#include "hal_irq.h"
 
 #define BUTTON_DEBOUNCE_MS 20u
 #define BUTTON_LONG_PRESS_MS 750u
 #define BUTTON_DOUBLE_GAP_MS 300u
 
 typedef struct {
-    gpio_init gpio;
+    gpio_config_t gpio;
 } button_obj;
 
 typedef enum {

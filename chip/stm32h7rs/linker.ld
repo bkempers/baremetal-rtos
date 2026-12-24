@@ -146,7 +146,7 @@ SECTIONS
         . = . + _Min_Heap_Size;
         . = . + _Min_Stack_Size;
         . = ALIGN(8);
-    } > DTCM
+    } > RAM
 
     /* Define heap end (grows toward stack) */
     _heap_end = ORIGIN(RAM) + LENGTH(RAM) - _Min_Stack_Size;
