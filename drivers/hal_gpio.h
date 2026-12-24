@@ -34,7 +34,7 @@
 #define GPIO_PULL_DOWN 0x02u
 
 typedef enum {
-    GPIO_PORT_NONE = 0,
+    GPIO_PORT_NONE = -1,
     GPIO_PORT_A,
     GPIO_PORT_B,
     GPIO_PORT_C,
@@ -76,23 +76,23 @@ typedef enum {
 typedef struct {
     gpio_port port;
     gpio_pin pin;
-} gpio;
+} gpio_pin_t;
 
 typedef struct {
-    gpio gpio;
+    gpio_pin_t pin;
     uint32_t mode;
     uint32_t speed;
     uint32_t pull;
     uint32_t alternate;
-} gpio_init;
+} gpio_config_t;
 
-void hal_gpio_init(const gpio_init *gpio);
-void hal_gpio_deinit(gpio *obj);
+void hal_gpio_init(const gpio_config_t *gpio);
+void hal_gpio_deinit(gpio_pin_t *obj);
 
-gpio_state hal_gpio_read_output(gpio *obj);
-gpio_state hal_gpio_read_input(gpio *obj);
+gpio_state hal_gpio_read_output(gpio_pin_t *obj);
+gpio_state hal_gpio_read_input(gpio_pin_t *obj);
 
-void hal_gpio_write(gpio *obj, gpio_state state);
-void hal_gpio_toggle(gpio *obj);
+void hal_gpio_write(gpio_pin_t *obj, gpio_state state);
+void hal_gpio_toggle(gpio_pin_t *obj);
 
 #endif // HAL_GPIO_H

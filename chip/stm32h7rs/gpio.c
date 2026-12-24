@@ -17,8 +17,6 @@ static GPIO_TypeDef *const gpio_base[GPIO_PORT_COUNT] = {
     [GPIO_PORT_H] = GPIOH
 };
 
-/* Looked up, not computed: the AHB4ENR gate bits are only contiguous for
- * A..H (bits 0..7) — M..P sit at bits 12..15 on this family. */
 static const uint32_t gpio_ahb4_periph[GPIO_PORT_COUNT] = {
     [GPIO_PORT_A] = LL_AHB4_GRP1_PERIPH_GPIOA,
     [GPIO_PORT_B] = LL_AHB4_GRP1_PERIPH_GPIOB,
@@ -30,8 +28,6 @@ static const uint32_t gpio_ahb4_periph[GPIO_PORT_COUNT] = {
     [GPIO_PORT_H] = LL_AHB4_GRP1_PERIPH_GPIOH
 };
 
-/* hal_gpio.h's speed/pull values already match the register encodings LL uses,
- * but map them so the contract is not coupled to that coincidence. */
 static const uint32_t gpio_ll_speed[] = {
     [GPIO_SPEED_FREQ_LOW]       = LL_GPIO_SPEED_FREQ_LOW,
     [GPIO_SPEED_FREQ_MED]       = LL_GPIO_SPEED_FREQ_MEDIUM,
@@ -45,11 +41,8 @@ static const uint32_t gpio_ll_pull[] = {
     [GPIO_PULL_DOWN] = LL_GPIO_PULL_DOWN
 };
 
-/* Ordinal pin -> the LL_GPIO_PIN_n bitmask LL expects. */
 #define GPIO_LL_PIN(pin) (1uL << (pin))
 
-/* gpio_init.mode packs direction (bits 0..1) with the output driver (bit 4);
- * LL takes the two as separate fields. */
 static uint32_t gpio_ll_mode(uint32_t mode)
 {
     switch (mode & GPIO_MODE) {
@@ -69,19 +62,19 @@ static uint32_t gpio_ll_output_type(uint32_t mode)
     return (((mode >> GPIO_TYPE_Pos) & 0x1uL) == TYPE_OD) ? LL_GPIO_OUTPUT_OPENDRAIN : LL_GPIO_OUTPUT_PUSHPULL;
 }
 
-void hal_gpio_init(const gpio_init *obj)
+void hal_gpio_init(const gpio_config_t *obj)
 {
     /* speed/pull index the tables above, so bad values would read past them. */
-    assert_param(obj->gpio.port < GPIO_PORT_COUNT);
+    assert_param(obj->pin.port < GPIO_PORT_COUNT);
     assert_param(obj->speed < ARRAY_COUNT(gpio_ll_speed));
     assert_param(obj->pull < ARRAY_COUNT(gpio_ll_pull));
 
     /* Writes to a gated port are silently dropped; LL_AHB4_GRP1_EnableClock
      * reads the gate back itself, so the clock is up before MODER. */
-    LL_AHB4_GRP1_EnableClock(gpio_ahb4_periph[obj->gpio.port]);
+    LL_AHB4_GRP1_EnableClock(gpio_ahb4_periph[obj->pin.port]);
 
     LL_GPIO_InitTypeDef init = {
-        .Pin        = GPIO_LL_PIN(obj->gpio.pin),
+        .Pin        = GPIO_LL_PIN(obj->pin.pin),
         .Mode       = gpio_ll_mode(obj->mode),
         .Speed      = gpio_ll_speed[obj->speed],
         .OutputType = gpio_ll_output_type(obj->mode),
@@ -89,27 +82,27 @@ void hal_gpio_init(const gpio_init *obj)
         .Alternate  = obj->alternate, /* LL_GPIO_AF_n == n */
     };
 
-    (void) LL_GPIO_Init(gpio_base[obj->gpio.port], &init);
+    (void) LL_GPIO_Init(gpio_base[obj->pin.port], &init);
 }
 
 // TODO: ADD LATER
-void hal_gpio_deinit(gpio *obj)
+void hal_gpio_deinit(gpio_pin_t *obj)
 {
     (void) obj;
     return;
 }
 
-gpio_state hal_gpio_read_output(gpio *obj)
+gpio_state hal_gpio_read_output(gpio_pin_t *obj)
 {
     return LL_GPIO_IsOutputPinSet(gpio_base[obj->port], GPIO_LL_PIN(obj->pin)) ? GPIO_PIN_SET : GPIO_PIN_RESET;
 }
 
-gpio_state hal_gpio_read_input(gpio *obj)
+gpio_state hal_gpio_read_input(gpio_pin_t *obj)
 {
     return LL_GPIO_IsInputPinSet(gpio_base[obj->port], GPIO_LL_PIN(obj->pin)) ? GPIO_PIN_SET : GPIO_PIN_RESET;
 }
 
-void hal_gpio_write(gpio *obj, gpio_state state)
+void hal_gpio_write(gpio_pin_t *obj, gpio_state state)
 {
     if (state != GPIO_PIN_RESET) {
         LL_GPIO_SetOutputPin(gpio_base[obj->port], GPIO_LL_PIN(obj->pin));
@@ -118,7 +111,7 @@ void hal_gpio_write(gpio *obj, gpio_state state)
     }
 }
 
-void hal_gpio_toggle(gpio *obj)
+void hal_gpio_toggle(gpio_pin_t *obj)
 {
     LL_GPIO_TogglePin(gpio_base[obj->port], GPIO_LL_PIN(obj->pin));
 }

@@ -8,7 +8,7 @@
 #include "hal_gpio.h"
 
 typedef struct {
-    gpio_init gpio;
+    gpio_config_t gpio;
     gpio_state active;
 } led_obj;
 

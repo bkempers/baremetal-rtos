@@ -47,8 +47,8 @@ typedef struct {
 
     //clk polarity, phase, last bit, clock prescaler
 
-    gpio_init tx_pin;
-    gpio_init rx_pin;
+    gpio_config_t tx_pin;
+    gpio_config_t rx_pin;
 } usart_config;
 
 int usart_init(const usart_config *usart);

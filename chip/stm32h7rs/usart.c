@@ -206,5 +206,4 @@ static void usart_isr(usart_id id)
     }
 }
 
-/* Matches startup.c's naming. Phase 5's *_IRHandler -> *_IRQHandler rename has to update this too. */
-void USART3_IRHandler(void) { usart_isr(USART_3); }
+void USART3_IRQHandler(void) { usart_isr(USART_3); }

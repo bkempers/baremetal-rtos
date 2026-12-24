@@ -13,7 +13,7 @@
 #define BUTTON_DOUBLE_GAP_MS 300u
 
 typedef struct {
-    gpio_init gpio;
+    gpio_config_t gpio;
 } button_obj;
 
 typedef enum {

@@ -14,7 +14,7 @@
 static const led_obj board_led_cfg[BOARD_LED_COUNT] = {
     [BOARD_LED_GREEN] = {
         .gpio = {
-            .gpio = {.port = GPIO_PORT_D, .pin = LED1_PIN},
+            .pin = {.port = GPIO_PORT_D, .pin = LED1_PIN},
             .mode = GPIO_MODE_OUTPUT_PP,
             .speed = GPIO_SPEED_FREQ_LOW,
             .pull = GPIO_NOPULL_UP,
@@ -24,7 +24,7 @@ static const led_obj board_led_cfg[BOARD_LED_COUNT] = {
     },
     [BOARD_LED_YELLOW] = {
         .gpio = {
-            .gpio = {.port = GPIO_PORT_D, .pin = LED2_PIN},
+            .pin = {.port = GPIO_PORT_D, .pin = LED2_PIN},
             .mode = GPIO_MODE_OUTPUT_PP,
             .speed = GPIO_SPEED_FREQ_LOW,
             .pull = GPIO_NOPULL_UP,
@@ -34,7 +34,7 @@ static const led_obj board_led_cfg[BOARD_LED_COUNT] = {
     },
     [BOARD_LED_RED] = {
         .gpio = {
-            .gpio = {.port = GPIO_PORT_B, .pin = LED3_PIN},
+            .pin = {.port = GPIO_PORT_B, .pin = LED3_PIN},
             .mode = GPIO_MODE_OUTPUT_PP,
             .speed = GPIO_SPEED_FREQ_LOW,
             .pull = GPIO_NOPULL_UP,
@@ -47,7 +47,7 @@ static const led_obj board_led_cfg[BOARD_LED_COUNT] = {
 static const button_obj board_button_cfg[BOARD_BUTTON_COUNT] = {
     [BOARD_USER_BUTTON] = {
         .gpio = {
-            .gpio = { .port = GPIO_PORT_C, .pin = BUTTON_PIN },
+            .pin = { .port = GPIO_PORT_C, .pin = BUTTON_PIN },
             .mode = GPIO_MODE_INPUT,
             .speed = GPIO_SPEED_FREQ_LOW,
             .pull = GPIO_PULL_UP,
@@ -96,14 +96,14 @@ static const usart_config board_console_cfg = {
     .stopbits = USART_STOPBITS_1,
     .mode = USART_MODE_TX_RX,
     .tx_pin = {
-        .gpio = { .port = GPIO_PORT_D, .pin = GPIO_PIN_8},
+        .pin = { .port = GPIO_PORT_D, .pin = GPIO_PIN_8},
         .mode = GPIO_MODE_ALT_FUNC_PP,
         .speed = GPIO_SPEED_FREQ_HIGH,
         .pull = GPIO_NOPULL_UP,
         .alternate = ((uint8_t) 0x07) // AF7
     },
     .rx_pin = {
-        .gpio = { .port = GPIO_PORT_D, .pin = GPIO_PIN_9},
+        .pin = { .port = GPIO_PORT_D, .pin = GPIO_PIN_9},
         .mode = GPIO_MODE_ALT_FUNC_PP,
         .speed = GPIO_SPEED_FREQ_HIGH,
         .pull = GPIO_PULL_UP,
@@ -144,14 +144,14 @@ void system_error_handle(void)
 {
     /* clock_init() calls this, which is before led_init() has registered the
      * table, so drive the pin directly instead of going through led_set(). */
-    static const gpio_init red = {
-        .gpio      = {.port = GPIO_PORT_B, .pin = LED3_PIN},
+    static const gpio_config_t red = {
+        .pin       = {.port = GPIO_PORT_B, .pin = LED3_PIN},
         .mode      = GPIO_MODE_OUTPUT_PP,
         .speed     = GPIO_SPEED_FREQ_LOW,
         .pull      = GPIO_NOPULL_UP,
         .alternate = 0,
     };
-    gpio pin = red.gpio;
+    gpio_pin_t pin = red.pin;
 
     hal_gpio_init(&red);
     hal_gpio_write(&pin, GPIO_PIN_SET);
