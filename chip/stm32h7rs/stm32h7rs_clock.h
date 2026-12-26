@@ -6,8 +6,6 @@
 #include "hal_clock.h"
 #include "stm32h7rsxx_ll_rcc.h"
 
-/* HSI/HSE/CSI_VALUE come from stm32h7rsxx_ll_rcc.h (64/24/4 MHz). */
-
 /* Only HSI is implemented. PLL1 additionally needs a legal VCO — >=400MHz on
  * this part, see UTILS_PLLVCO_WIDE_OUTPUT_MIN — plus a PWR voltage-scaling
  * step that LL does not do for you.
@@ -18,6 +16,16 @@ typedef enum {
     RCC_SYSCLKSOURCE_HSE,
     RCC_SYSCLKSOURCE_PLLCLK
 } clock_source;
+
+typedef enum {
+    RTC_CLKSOURCE_LSE = 0,
+    RTC_CLKSOURCE_LSI,
+    RTC_CLKSOURCE_HSE
+} rtc_clock;
+
+struct rtc_clock_source {
+    rtc_clock source;
+};
 
 typedef enum {
     RCC_CLKSOURCE_SYS = 0, /* CPUCLK: SYSCLK after the CPRE prescaler */
