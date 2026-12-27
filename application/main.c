@@ -60,6 +60,18 @@ static void console_task(void) {
     }
 }
 
+static void realtime_clock_task(void) {
+    // static volatile bool alarm_fired;
+    //
+    // static void on_alarm(void *ctx)
+    // {
+    //     (void)ctx;              /* not used here */
+    //     alarm_fired = true;
+    // }
+    //
+    // hal_rtc_configure_alarm(&alarm, on_alarm, NULL);
+}
+
 // static void bme680_task(void) {
 //     while (1) {
 //         BME680_Read_Trigger();

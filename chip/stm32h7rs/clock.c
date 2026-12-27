@@ -13,7 +13,7 @@ static uint32_t clock_hclk_freq(void)
     return clocks.HCLK_Frequency;
 }
 
-void clock_init(const struct clock_cfg *cfg)
+void hal_clock_init(const struct clock_cfg *cfg)
 {
     if (cfg == NULL || cfg->sysclk_source != RCC_SYSCLKSOURCE_HSI) {
         system_error_handle(); /* see the TODO in stm32h7rs_clock.h */
@@ -42,19 +42,19 @@ void clock_init(const struct clock_cfg *cfg)
         system_error_handle();
     }
 
-    LL_SetSystemCoreClock(clock_get_sysclk());
+    LL_SetSystemCoreClock(hal_clock_get_sysclk());
 }
 
 /* SysTick runs off CPUCLK (sys_cpu_ck), which is SYSCLK after the CPRE
  * prescaler — not SYSCLK itself. kernel.c feeds this to arch_systick_start. */
-uint32_t clock_get_sysclk(void)
+uint32_t hal_clock_get_sysclk(void)
 {
     LL_RCC_ClocksTypeDef clocks = {0};
     LL_RCC_GetSystemClocksFreq(&clocks);
     return clocks.SYSCLK_Frequency;;
 }
 
-uint32_t clock_get_subsysclk(struct clock_subsys *clk)
+uint32_t hal_clock_get_subsysclk(struct clock_subsys *clk)
 {
     LL_RCC_ClocksTypeDef clocks = {0};
 

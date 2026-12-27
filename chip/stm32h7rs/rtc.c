@@ -6,6 +6,15 @@
 #include "stm32h7rsxx_ll_pwr.h"
 #include "stm32h7rsxx_ll_rtc.h"
 
+#include "stm32h7rsxx_ll_bus.h"
+#include "stm32h7rsxx_ll_system.h"
+#include "stm32h7rsxx_ll_exti.h"
+
+// https://github.com/STMicroelectronics/STM32CubeH7/blob/master/Projects/NUCLEO-H743ZI/Examples_LL/RTC/RTC_Alarm/Src/main.c
+
+static rtc_alarm_callback alarm_cb;
+static void *alarm_ctx;
+
 /* ck_apre=LSIFreq/(ASYNC prediv + 1) with LSIFreq=32 kHz RC */
 #define RTC_ASYNCH_PREDIV          ((uint32_t)0x7F)
 /* ck_spre=ck_apre/(SYNC prediv + 1) = 1 Hz */
@@ -50,7 +59,7 @@ static uint32_t exit_rtc_init_mode(void)
     return (wait_for_sync_rtc());
 }
 
-void hal_rtc_init(struct rtc_clock_source *clock)
+void hal_rtc_init(const struct rtc_clock_source *clock)
 {
     LL_PWR_EnableBkUpAccess();
 
@@ -118,19 +127,125 @@ void hal_rtc_init(struct rtc_clock_source *clock)
     /* Set Synch Prediv (value according to source clock) */
     LL_RTC_SetSynchPrescaler(RTC, RTC_SYNCH_PREDIV);
 
-    /* Set OutPut */
-    /* Reset value is LL_RTC_ALARMOUT_DISABLE */
-    /* LL_RTC_SetAlarmOutEvent(RTC, LL_RTC_ALARMOUT_DISABLE); */
-    /* Set OutPutPolarity */
-    /* Reset value is LL_RTC_OUTPUTPOLARITY_PIN_HIGH */
-    /* LL_RTC_SetOutputPolarity(RTC, LL_RTC_OUTPUTPOLARITY_PIN_HIGH);*/
-    /* Set OutPutType */
-    /* Reset value is LL_RTC_ALARM_OUTPUTTYPE_OPENDRAIN */
-    /* LL_RTC_SetAlarmOutputType(RTC, LL_RTC_ALARM_OUTPUTTYPE_OPENDRAIN); */
-
     /* Exit of initialization mode */
     exit_rtc_init_mode();
 
     /* Enable RTC registers write protection */
     LL_RTC_EnableWriteProtection(RTC);
+}
+
+void hal_rtc_configure_time(const struct datetime_t *time)
+{
+    LL_RTC_DisableWriteProtection(RTC);
+    
+    if (enter_rtc_init_mode() != 0)   
+    {
+        /* Initialization Error */
+    }
+
+    /* Note: __LL_RTC_CONVERT_BIN2BCD helper macro can be used if user wants to*/
+    /*       provide directly the decimal value:                               */
+    /*       LL_RTC_DATE_Config(RTC, LL_RTC_WEEKDAY_MONDAY,                    */
+    /*                          __LL_RTC_CONVERT_BIN2BCD(31), (...))           */
+
+    // set date: week day, day, month, year
+    LL_RTC_DATE_Config(RTC, (uint8_t)time->wday, time->day, time->mon, time->year);
+
+    // set the time: AM/PM, hour, minute, second
+    uint32_t formatted_hour = 0;
+    uint32_t time_format = LL_RTC_TIME_FORMAT_AM_OR_24;
+    if (time->hour > 12) {
+        formatted_hour = (uint32_t)time->hour - 12;
+        time_format = LL_RTC_TIME_FORMAT_PM;
+    }
+
+    LL_RTC_TIME_Config(RTC, time_format, formatted_hour, (uint32_t)time->min, (uint32_t)time->sec);
+
+    if (exit_rtc_init_mode() != 0)
+    {
+        // error
+    }
+
+    LL_RTC_EnableWriteProtection(RTC);
+}
+
+void hal_rtc_configure_alarm(const struct datetime_t *alarm, rtc_alarm_callback cb, void *ctx)
+{
+    LL_RTC_DisableWriteProtection(RTC);
+    
+    if (enter_rtc_init_mode() != 0)   
+    {
+        /* Initialization Error */
+    }
+
+    // set the time: AM/PM, hour, minute, second
+    uint32_t formatted_hour = 0;
+    uint32_t time_format = LL_RTC_TIME_FORMAT_AM_OR_24;
+    if (alarm->hour > 12) {
+        formatted_hour = (uint32_t)alarm->hour - 12;
+        time_format = LL_RTC_TIME_FORMAT_PM;
+    }
+
+    LL_RTC_ALMA_ConfigTime(RTC, time_format, formatted_hour, (uint32_t)alarm->min, (uint32_t)alarm->sec);
+    LL_RTC_ALMA_SetMask(RTC, LL_RTC_ALMA_MASK_DATEWEEKDAY);
+
+    /* Note: following interfaces may be used but not needed as default values are used.*/
+    /* LL_RTC_ALMA_SetSubSecond(RTC, 0x00);
+     LL_RTC_ALMA_SetSubSecondMask(RTC, 0);
+     LL_RTC_ALMA_DisableWeekday(RTC);
+     LL_RTC_ALMA_SetDay(RTC, 0x01); */
+
+    // setup alarm callback
+    alarm_cb  = cb;
+    alarm_ctx = ctx;
+
+    /* Enable Alarm*/
+    LL_RTC_ALMA_Enable(RTC);
+
+    /* Clear the Alarm interrupt pending bit */
+    LL_RTC_ClearFlag_ALRA(RTC);
+
+    /* Enable IT Alarm */
+    LL_RTC_EnableIT_ALRA(RTC);
+
+    /* RTC Alarm Interrupt Configuration: EXTI configuration */
+    LL_EXTI_EnableIT_0_31(LL_EXTI_LINE_17);
+    LL_EXTI_EnableRisingTrig_0_31(LL_EXTI_LINE_17);
+
+    /* Configure the NVIC for RTC Alarm */
+    hal_irq_set_priority(RTC_IRQn, IRQ_PRIO_MED);
+    hal_irq_enable(RTC_IRQn);
+
+    if (exit_rtc_init_mode() != 0)
+    {
+        // error
+    }
+
+    LL_RTC_EnableWriteProtection(RTC);
+}
+
+static void alarm_callback()
+{
+
+}
+
+void RTC_Alarm_IRQHandler(void)
+{
+    /* Get the Alarm interrupt source enable status */
+    if(LL_RTC_IsEnabledIT_ALRA(RTC) != 0)
+    {
+        /* Get the pending status of the Alarm Interrupt */
+        if(LL_RTC_IsActiveFlag_ALRA(RTC) != 0)
+        {
+            /* Alarm callback */ 
+            if (alarm_cb) {
+                alarm_cb(alarm_ctx);
+            }
+
+            /* Clear the Alarm interrupt pending bit */
+            LL_RTC_ClearFlag_ALRA(RTC);
+        }
+    }
+    /* Clear the EXTI's Flag for RTC Alarm */
+    LL_EXTI_ClearFlag_0_31(LL_EXTI_LINE_17);
 }
