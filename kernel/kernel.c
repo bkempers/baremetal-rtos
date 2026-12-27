@@ -101,7 +101,7 @@ void kernel_init(void)
      *
      * SysTick sits one level above PendSV, so a tick can pre-empt a switch
      * but a switch can never delay a tick. */
-    arch_systick_start(clock_get_sysclk(), TICK_RATE_HZ, TICK_PRIORITY - 1);
+    arch_systick_start(hal_clock_get_sysclk(), TICK_RATE_HZ, TICK_PRIORITY - 1);
     arch_sched_prio_set(TICK_PRIORITY);
 }
 

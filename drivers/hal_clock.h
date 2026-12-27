@@ -7,8 +7,8 @@
 struct clock_cfg;
 struct clock_subsys;
 
-void clock_init(const struct clock_cfg* cfg);
-uint32_t clock_get_sysclk(void);
-uint32_t clock_get_subsysclk(struct clock_subsys* clk);
+void hal_clock_init(const struct clock_cfg* cfg);
+uint32_t hal_clock_get_sysclk(void);
+uint32_t hal_clock_get_subsysclk(struct clock_subsys* clk);
 
 #endif // HAL_CLOCK_H

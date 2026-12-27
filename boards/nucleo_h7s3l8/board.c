@@ -3,6 +3,7 @@
 #include "arch.h"
 #include "hal.h"
 #include "hal_clock.h"
+#include "hal_rtc.h"
 #include "hal_gpio.h"
 #include "hal_usart.h"
 #include "button.h"
@@ -88,6 +89,10 @@ static const struct clock_cfg board_clock_cfg = {
     },
 };
 
+static const struct rtc_clock_source board_rtc_cfg = {
+    .source = RTC_CLKSOURCE_LSI
+};
+
 static const usart_config board_console_cfg = {
     .id = USART_3,
     .baudrate = 115200,
@@ -113,7 +118,12 @@ static const usart_config board_console_cfg = {
 
 void board_clock_init(void)
 {
-    clock_init(&board_clock_cfg);
+    hal_clock_init(&board_clock_cfg);
+}
+
+void board_rtc_init(void)
+{
+    hal_rtc_init(&board_rtc_cfg);
 }
 
 void board_console_init(void)
@@ -126,6 +136,7 @@ int board_init(void)
     arch_init(); /* FPU on before any float runs */
 
     board_clock_init();
+    board_rtc_init();
     board_console_init();
 
     if (button_init(board_button_cfg, BOARD_BUTTON_COUNT) != 0) {
