@@ -7,6 +7,8 @@
 #include <button.h>
 #include <console.h>
 
+#include <datetime.h>
+
 #include <kernel.h>
 
 // Each task gets its own stack
@@ -61,6 +63,20 @@ static void console_task(void) {
 }
 
 static void realtime_clock_task(void) {
+    struct datetime_t time = {0};
+    while(1) {
+        hal_rtc_read(&time);
+
+        // print date/time format: mm-dd-yy - hh:mm:ss
+        PRINT_INFO("TIME: %.2d-%.2d-%.2d - %.2d:%.2d:%.2d",
+                time.mon,
+                time.day,
+                time.year,
+                time.hour,
+                time.min,
+                time.sec);
+
+    }
     // static volatile bool alarm_fired;
     //
     // static void on_alarm(void *ctx)
