@@ -2,6 +2,7 @@
 #define BOARD_H
 
 #include "hal_gpio.h"
+#include "hal_rtc.h"
 
 /* LED DEFINES */
 #define LED1_PIN (GPIO_PIN_10) // PD10

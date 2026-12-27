@@ -224,6 +224,17 @@ void hal_rtc_configure_alarm(const struct datetime_t *alarm, rtc_alarm_callback 
     LL_RTC_EnableWriteProtection(RTC);
 }
 
+/* Note: need to convert in decimal value in using __LL_RTC_CONVERT_BCD2BIN helper macro */
+void hal_rtc_read(struct datetime_t *time)
+{
+    time->sec = __LL_RTC_CONVERT_BCD2BIN(LL_RTC_TIME_GetSecond(RTC));
+    time->min = __LL_RTC_CONVERT_BCD2BIN(LL_RTC_TIME_GetMinute(RTC));
+    time->hour = __LL_RTC_CONVERT_BCD2BIN(LL_RTC_TIME_GetHour(RTC));
+    time->day = __LL_RTC_CONVERT_BCD2BIN(LL_RTC_DATE_GetDay(RTC));
+    time->mon = __LL_RTC_CONVERT_BCD2BIN(LL_RTC_DATE_GetMonth(RTC));
+    time->year = __LL_RTC_CONVERT_BCD2BIN(LL_RTC_DATE_GetYear(RTC));
+}
+
 void RTC_Alarm_IRQHandler(void)
 {
     /* Get the Alarm interrupt source enable status */
