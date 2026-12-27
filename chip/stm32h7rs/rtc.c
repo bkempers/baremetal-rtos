@@ -224,11 +224,6 @@ void hal_rtc_configure_alarm(const struct datetime_t *alarm, rtc_alarm_callback 
     LL_RTC_EnableWriteProtection(RTC);
 }
 
-static void alarm_callback()
-{
-
-}
-
 void RTC_Alarm_IRQHandler(void)
 {
     /* Get the Alarm interrupt source enable status */
